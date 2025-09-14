@@ -1,0 +1,29 @@
+.register-card {
+  max-width: 450px;
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+.input-group-text {
+  background-color: #f0f0f0;
+  border: none;
+}
+
+.form-control:focus {
+  box-shadow: none;
+  border-color: #86b7fe;
+}
+
+.btn-success {
+  background-color: #28a745;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+}
+
+body, html {
+  background: linear-gradient(to right, #ffecd2, #fcb69f);
+}
