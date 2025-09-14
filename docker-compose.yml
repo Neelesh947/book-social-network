@@ -1,0 +1,34 @@
+services:
+  mysql:
+    container_name: mysql-bookSocialNetwork
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: neelesh
+      MYSQL_USER: neelesh
+      MYSQL_PASSWORD: neelesh
+      MYSQL_DATABASE: book_social_network
+      # TZ: Asia/Kolkata
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    networks:
+      - spring-one
+    restart: unless-stopped
+
+  mail-dev:
+    container_name: mail-dev
+    image: maildev/maildev
+    ports:
+      - "1080:1080"
+      - "1025:1025"
+    networks:
+      - spring-one
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+
+networks:
+  spring-one:
+    driver: bridge

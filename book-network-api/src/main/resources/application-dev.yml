@@ -1,0 +1,44 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3307/book_social_network
+    username: neelesh
+    password: neelesh
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    database: mysql
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+  mail:
+    host: localhost
+    port: 1025
+    username: neelesh
+    password: neelesh
+    properties:
+      mail:
+        smtp:
+          trust: "*"
+          auth: true
+          starttls.enable: true
+          connectiontimeout: 5000
+          timeout: 3000
+          writetimeout: 5000
+application:
+  security:
+    jwt:
+      secret-key: 2b6c8a78c9e04d4a8f6e4a1f3b7c9d2e9f0b1a5c7d3e6f8910ab1c2d3e4f5678
+      expiration: 8640000
+  mailing:
+    frontend:
+      activation-url: http://localhost:4200/activate-account
+  file:
+    upload:
+      photos-output-path: ./uploads
+server:
+  port: 1234								
